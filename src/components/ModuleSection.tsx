@@ -1,9 +1,11 @@
+
 import React from 'react';
 import { 
   Users, Calendar, FileText, FlaskConical, Pill, Image, 
   BedDouble, CreditCard, UserCog, BarChart3, ShieldCheck,
   Headset, Building, Package, Ambulance, HelpCircle
 } from 'lucide-react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ModuleProps {
   title: string;
@@ -34,10 +36,12 @@ interface ModuleSectionProps {
 }
 
 export const ModuleSection: React.FC<ModuleSectionProps> = ({ title, modules }) => {
+  const isMobile = useIsMobile();
+  
   return (
     <div className="mb-6">
       <h3 className="text-lg font-medium mb-3">{title}</h3>
-      <div className="grid grid-cols-3 gap-3">
+      <div className={`grid ${isMobile ? 'grid-cols-3' : 'grid-cols-5'} gap-3`}>
         {modules.map((module, idx) => (
           <ModuleCard 
             key={idx} 

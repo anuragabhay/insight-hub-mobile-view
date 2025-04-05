@@ -7,14 +7,17 @@ import {
   AdministrativeServiceModules, 
   OperationalServiceModules 
 } from '@/components/ModuleSection';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const Index = () => {
+  const isMobile = useIsMobile();
+  
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
       
-      <main className="pt-16 pb-6 px-4 animate-fade-in">
-        <div className="max-w-md mx-auto">
+      <main className={`pt-16 pb-6 ${isMobile ? 'px-4' : 'px-8'} animate-fade-in`}>
+        <div className={`${isMobile ? 'max-w-md' : 'max-w-6xl'} mx-auto`}>
           <section className="my-6">
             <InsightsCarousel />
           </section>

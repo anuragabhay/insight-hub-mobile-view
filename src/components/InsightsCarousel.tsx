@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Users, Calendar, Activity, Stethoscope, Pill } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface InsightCardProps {
   title: string;
@@ -60,13 +61,20 @@ const insights = [
 
 export default function InsightsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const isMobile = useIsMobile();
+  
+  // Calculate how many cards to show at once
+  const cardsToShow = isMobile ? 1 : Math.min(insights.length, 3);
+  
+  // Calculate max index for pagination
+  const maxIndex = insights.length - cardsToShow;
 
   const nextSlide = () => {
-    setActiveIndex((prev) => (prev === insights.length - 1 ? 0 : prev + 1));
+    setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
   const prevSlide = () => {
-    setActiveIndex((prev) => (prev === 0 ? insights.length - 1 : prev - 1));
+    setActiveIndex((prev) => (prev === 0 ? maxIndex : prev - 1));
   };
 
   return (
@@ -76,10 +84,14 @@ export default function InsightsCarousel() {
         <div className="overflow-hidden">
           <div 
             className="flex transition-transform duration-300 ease-in-out" 
-            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            style={{ transform: `translateX(-${activeIndex * (100 / cardsToShow)}%)` }}
           >
             {insights.map((insight, idx) => (
-              <div key={idx} className="w-full flex-shrink-0 px-1">
+              <div 
+                key={idx} 
+                className={`${isMobile ? 'w-full' : `w-1/${cardsToShow}`} flex-shrink-0 px-2`}
+                style={{ width: `${100 / cardsToShow}%` }}
+              >
                 <InsightCard 
                   title={insight.title} 
                   value={insight.value} 
@@ -110,15 +122,17 @@ export default function InsightsCarousel() {
         </Button>
       </div>
       
-      <div className="flex justify-center mt-3 gap-1">
-        {insights.map((_, idx) => (
-          <div 
-            key={idx}
-            className={`h-2 w-2 rounded-full ${idx === activeIndex ? 'bg-hms-primary' : 'bg-gray-300'}`}
-            onClick={() => setActiveIndex(idx)}
-          ></div>
-        ))}
-      </div>
+      {isMobile && (
+        <div className="flex justify-center mt-3 gap-1">
+          {insights.map((_, idx) => (
+            <div 
+              key={idx}
+              className={`h-2 w-2 rounded-full ${idx === activeIndex ? 'bg-hms-primary' : 'bg-gray-300'}`}
+              onClick={() => setActiveIndex(idx)}
+            ></div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
