@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { 
-  Users, Calendar, FileText, Flask, Pill, Image, 
+  Users, Calendar, FileText, FlaskConical, Pill, Image, 
   BedDouble, CreditCard, UserCog, BarChart3, ShieldCheck,
   Headset, Building, Package, Ambulance, HelpCircle
 } from 'lucide-react';
@@ -57,7 +56,7 @@ export const ClinicalServiceModules = () => {
     { title: "Patient Management", icon: <Users className="h-5 w-5" /> },
     { title: "Appointment Management", icon: <Calendar className="h-5 w-5" /> },
     { title: "Electronic Health Records", icon: <FileText className="h-5 w-5" /> },
-    { title: "Laboratory Management", icon: <Flask className="h-5 w-5" /> },
+    { title: "Laboratory Management", icon: <FlaskConical className="h-5 w-5" /> },
     { title: "Pharmacy Management", icon: <Pill className="h-5 w-5" /> },
     { title: "Radiology Management", icon: <Image className="h-5 w-5" /> },
     { title: "IPD Management", icon: <BedDouble className="h-5 w-5" /> },
